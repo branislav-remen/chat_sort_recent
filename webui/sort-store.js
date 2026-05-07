@@ -1,13 +1,18 @@
 import { createStore } from "/js/AlpineStore.js";
 import { callJsonApi } from "/js/api.js";
 
+const LOCALE = undefined;
+
+const DEBUG = false;
+
 const log = (...args) => {
-  const t = new Date().toLocaleTimeString("sk-SK");
+  if (!DEBUG) return;
+  const t = new Date().toLocaleTimeString(LOCALE);
   console.log(`[${t}] [chat_sort_recent]`, ...args);
 };
 
 const error = (...args) => {
-  const t = new Date().toLocaleTimeString("sk-SK");
+  const t = new Date().toLocaleTimeString(LOCALE);
   console.error(`[${t}] [chat_sort_recent]`, ...args);
 };
 
