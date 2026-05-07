@@ -1,10 +1,10 @@
-import logging
-logger = logging.getLogger(__name__)
-
 import json
+import logging
 import os
 import tempfile
 from datetime import datetime, timezone
+
+logger = logging.getLogger(__name__)
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 TIMES_FILE = os.path.join(DATA_DIR, "last_input_times.json")
@@ -34,7 +34,7 @@ def _atomic_write_json(data, path):
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, path)
-    except BaseException:
+    except BaseException:  # Catch everything (incl. KeyboardInterrupt) so temp file is always cleaned up
         try:
             os.unlink(tmp)
         except OSError:
