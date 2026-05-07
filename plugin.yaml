@@ -1,0 +1,7 @@
+name: chat_sort_recent
+title: Chat Sort Recent
+description: Toggle chat sorting between Last Modified (most recent first) and Created Date order with UI button.
+version: 1.1.0
+settings_sections: []
+per_project_config: false
+per_agent_config: false

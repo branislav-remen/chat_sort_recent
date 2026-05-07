@@ -1,0 +1,18 @@
+data/*.json
+!data/.gitkeep
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+pytest_cache/
+
+# Logs
+*.log
+
+# Misc
+PLAN.md
+thumbnail.png

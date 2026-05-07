@@ -1,0 +1,16 @@
+<html>
+<head>
+  <script type="module">
+    console.log("[chat_sort_recent] Loading sort-store.js from sort-init.html...");
+    import { store } from "/plugins/chat_sort_recent/webui/sort-store.js";
+    console.log("[chat_sort_recent] Store loaded in sort-init.html:", store);
+  </script>
+</head>
+<body>
+  <div x-data>
+    <template x-if="$store.chatSortRecent">
+      <div x-init="console.log('[chat_sort_recent] x-init triggered, calling init()'); $store.chatSortRecent.init()"></div>
+    </template>
+  </div>
+</body>
+</html>
